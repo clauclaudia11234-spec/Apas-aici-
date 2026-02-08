@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Pentru tine ❤️</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fecfef);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    max-width: 520px;
+    position: relative;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    background-color: #ff6b81;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ff4757;
+}
+
+.cat {
+    font-size: 70px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+.hidden { display:none; }
+
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity:1; }
+    100% { transform: translateY(-300px); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="page1">
+<div class="cat">🐱🌹</div>
+<h2>Pisicuța are ceva pentru tine...</h2>
+<button onclick="nextPage('page1','page2')">Apasă aici</button>
+</div>
+
+<div id="page2" class="hidden">
+<p>
+Iubitule, vreau să știi că te iubesc enorm ❤️<br><br>
+Ești un dulce, chiar și atunci când ești obosit.<br>
+Te înțeleg, te susțin și sunt lângă tine mereu.
+</p>
+<button onclick="nextPage('page2','secretPage')">Continuă</button>
+</div>
+
+<div id="secretPage" class="hidden">
+<h3>Mesaj secret 🔐</h3>
+<p onclick="secretClick()" id="secretText" style="cursor:pointer;">
+Apasă de 3 ori ca să îl descoperi...
+</p>
+</div>
+
+<div id="questionPage" class="hidden">
+<h3>Întrebare importantă 😼</h3>
+<p>Mă iubești?</p>
+<button onclick="correctAnswer()">DAAAA ❤️</button>
+<button onclick="wrongAnswer()">Hmm...</button>
+</div>
+
+<div id="finalPage" class="hidden">
+<div class="cat" id="finalCat">🐱</div>
+<h2>Ascultă cu atenție... ❤️</h2>
+<button onclick="playLove()">Apasă aici</button>
+</div>
+
+</div>
+
+<script>
+let clickCount = 0;
+
+function nextPage(current, next) {
+    document.getElementById(current).classList.add("hidden");
+    document.getElementById(next).classList.remove("hidden");
+}
+
+function secretClick() {
+    clickCount++;
+    if(clickCount == 1){
+        document.getElementById("secretText").innerHTML = "Mai trebuie încă 2 click-uri... 😼";
+    } else if(clickCount == 2){
+        document.getElementById("secretText").innerHTML = "Încă unul... ❤️";
+    } else if(clickCount == 3){
+        document.getElementById("secretText").innerHTML = "Te iubesc mai mult decât îți imaginezi... 💕";
+        setTimeout(()=>{
+            nextPage("secretPage","questionPage");
+        },2000);
+    }
+}
+
+function correctAnswer(){
+    nextPage("questionPage","finalPage");
+}
+
+function wrongAnswer(){
+    alert("Răspuns greșit 😼 Mai încearcă!");
+}
+
+function playLove(){
+    const message = "Te iubesc din tot sufletul meu. Ești liniștea mea, bucuria mea și omul meu preferat.";
+    const speech = new SpeechSynthesisUtterance(message);
+    speech.lang = "ro-RO";
+    speechSynthesis.speak(speech);
+
+    createHearts();
+}
+
+function createHearts(){
+    for(let i=0;i<20;i++){
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random()*400 + "px";
+        heart.style.bottom = "80px";
+        document.querySelector(".container").appendChild(heart);
+
+        setTimeout(()=>{ heart.remove(); },3000);
+    }
+}
+</script>
+
+</body>
+</html>
